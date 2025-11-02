@@ -22,10 +22,7 @@ ingressClass: nginx
 downloadsExistingClaim: downloads-claim
 moviesExistingClaim: movies-claim
 tvseriesExistingClaim: tvseries-claim
-backupExistingClaim: downloaders-backup-claim
-nasExistingClaim: kube-backup-claim
-
-cron: "*/1 * * * *"
+backupExistingClaim: kube-backup-claim
 
 prowlarr:
   imgVersion: 1.32.2

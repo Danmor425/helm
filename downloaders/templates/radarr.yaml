@@ -46,7 +46,7 @@ spec:
           mountPath: "/movies"
         - name: backup
           mountPath: "/config/backupFs"
-          subPath: radarr
+          subPath: downloaders/radarr
       volumes:
       - name: config
         persistentVolumeClaim:

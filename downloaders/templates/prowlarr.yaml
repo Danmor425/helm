@@ -42,7 +42,7 @@ spec:
           mountPath: "/config"
         - name: backup
           mountPath: "/config/backupFs"
-          subPath: prowlarr
+          subPath: downloaders/prowlarr
       volumes:
       - name: config
         persistentVolumeClaim:

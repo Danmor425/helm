@@ -8,10 +8,6 @@ replicaCount: 1
 # Existing Persistent Volume Claim
 existingClaim: ""
 backupExistingClaim: ""
-nasExistingClaim: kube-backup-claim
-
-cron: "*/1 * * * *"
-
 
 # This is to override the chart name.
 nameOverride: ""

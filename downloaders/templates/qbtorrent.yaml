@@ -43,7 +43,7 @@ spec:
         volumeMounts:
         - name: config
           mountPath: "/config"
-          subPath: qbtorrent
+          subPath: downloaders/qbtorrent
         - name: downloads
           mountPath: "/downloads"
       volumes:

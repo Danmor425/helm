@@ -46,7 +46,7 @@ spec:
           mountPath: "/tv"
         - name: backup
           mountPath: "/config/backupFs"
-          subPath: sonarr
+          subPath: downloaders/sonarr
       volumes:
       - name: config
         persistentVolumeClaim:
