@@ -1,0 +1,34 @@
+# Default values for obsidian.
+# This is a YAML-formatted file.
+
+# Il pod usa un volume ReadWriteOnce condiviso dai due container: una sola replica.
+replicaCount: 1
+
+# This is to override the chart name.
+nameOverride: ""
+fullnameOverride: ""
+
+podAnnotations: {}
+podLabels: {}
+
+# Immagini (vedi pod-obsidian/obsidian-sync e pod-obsidian/claude-code)
+obsidianSync:
+  image: ghcr.io/danmor425/obsidian-sync
+  version: "1.0"
+
+claudeCode:
+  image: ghcr.io/danmor425/claude-code
+  version: "1.0"
+  # Opzionale: tag o commit delle skill obsidianmd/obsidian-skills
+  obsidianSkillsRef: ""
+
+# PVC gia' esistenti (classe synostorage), obbligatori: il chart non crea PVC.
+vaultExistingClaim: ""
+claudeHomeExistingClaim: ""
+obsidianHomeExistingClaim: ""
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

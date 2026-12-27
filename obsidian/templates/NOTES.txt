@@ -1,0 +1,19 @@
+Prima configurazione (una volta sola, login interattivi):
+
+1. Sync Obsidian:
+   kubectl exec -it -n {{ .Release.Namespace }} {{ include "obsidian.fullname" . }}-0 -c obsidian-sync -- sh
+   ob login
+   ob sync-list-remote
+   ob sync-setup --vault "<nome-o-id>" --path /vault
+   touch ~/.ob-configured
+
+2. Claude Code:
+   kubectl exec -it -n {{ .Release.Namespace }} {{ include "obsidian.fullname" . }}-0 -c claude-code -- bash
+   claude auth login
+   claude            (accetta la fiducia di /vault, poi /exit)
+   claude remote-control   (rispondi y, poi Ctrl+C)
+
+3. Riavvia il pod:
+   kubectl delete pod -n {{ .Release.Namespace }} {{ include "obsidian.fullname" . }}-0
+
+La sessione compare nella scheda Code dell'app Claude con il nome "Obsidian vault".

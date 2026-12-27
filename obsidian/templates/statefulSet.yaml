@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "obsidian.fullname" . }}
+  labels:
+    {{- include "obsidian.labels" . | nindent 4 }}
+spec:
+  serviceName: {{ include "obsidian.fullname" . }}
+  replicas: {{ .Values.replicaCount }}
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      {{- include "obsidian.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "obsidian.labels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: obsidian-sync
+        image: "{{ .Values.obsidianSync.image }}:{{ .Values.obsidianSync.version }}"
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+        volumeMounts:
+        - name: vault
+          mountPath: "/vault"
+        - name: obsidian-home
+          mountPath: "/home/obsidian"
+      - name: claude-code
+        image: "{{ .Values.claudeCode.image }}:{{ .Values.claudeCode.version }}"
+        imagePullPolicy: IfNotPresent
+        stdin: true
+        tty: true
+        env:
+        - name: DISABLE_AUTOUPDATER
+          value: "1"
+        {{- with .Values.claudeCode.obsidianSkillsRef }}
+        - name: OBSIDIAN_SKILLS_REF
+          value: {{ . | quote }}
+        {{- end }}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: ["ALL"]
+        volumeMounts:
+        - name: vault
+          mountPath: "/vault"
+        - name: claude-home
+          mountPath: "/home/claude"
+      volumes:
+      - name: vault
+        persistentVolumeClaim:
+          claimName: {{ required "vaultExistingClaim e' obbligatorio (PVC gia' esistente)" .Values.vaultExistingClaim }}
+      - name: claude-home
+        persistentVolumeClaim:
+          claimName: {{ required "claudeHomeExistingClaim e' obbligatorio (PVC gia' esistente)" .Values.claudeHomeExistingClaim }}
+      - name: obsidian-home
+        persistentVolumeClaim:
+          claimName: {{ required "obsidianHomeExistingClaim e' obbligatorio (PVC gia' esistente)" .Values.obsidianHomeExistingClaim }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

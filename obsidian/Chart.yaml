@@ -1,0 +1,15 @@
+apiVersion: v2
+name: obsidian
+description: A Helm chart for Obsidian headless sync and Claude Code (Remote Control) on a shared vault
+
+# A chart can be either an 'application' or a 'library' chart.
+type: application
+
+# This is the chart version. This version number should be incremented each time you make changes
+# to the chart and its templates, including the app version.
+# Versions are expected to follow Semantic Versioning (https://semver.org/)
+version: 0.1.0
+
+# This is the version number of the application being deployed.
+# It is recommended to use it with quotes.
+appVersion: "1.0"
